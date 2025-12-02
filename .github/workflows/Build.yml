@@ -4,7 +4,7 @@ on: [push, pull_request]
 jobs:
   build_apk:
     name: Generate APK
-    runs-on: ubuntu-18.04
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - uses: actions/checkout@v1
@@ -20,13 +20,14 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: cache-${{ runner.os }}-${{ matrix.jdk }}-gradle-${{ hashFiles('**/*.gradle*') }}
+          key: cache-${{ runner.os }}-${{ matrix.jdk }}-gradle-${{ 
+            hashFiles('**/*.gradle*') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
 
       - name: Grant Permission to Execute
         run: chmod +x gradlew
-        
+
       - name: Build debug APK
         run: bash ./gradlew assembleDebug --stacktrace
       - name: Upload APK
